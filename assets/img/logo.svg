@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BEM Politeknik PGRI Banten">
+  <defs>
+    <linearGradient id="bemGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b6df6"/>
+      <stop offset="55%" stop-color="#254eeb"/>
+      <stop offset="100%" stop-color="#141c52"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#bemGrad)"/>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.5"/>
+  <!-- dua figur berkolaborasi -->
+  <circle cx="24" cy="24" r="7.5" fill="#ffffff" fill-opacity=".95"/>
+  <path d="M11 45c0-7.5 5.8-13 13-13s13 5.5 13 13" fill="#ffffff" fill-opacity=".95"/>
+  <circle cx="43.5" cy="27.5" r="6" fill="#fbbf24"/>
+  <path d="M33.5 45c0-6 4.5-10.5 10-10.5S53.5 39 53.5 45" fill="#fbbf24"/>
+  <rect x="13" y="51" width="38" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".55"/>
+</svg>

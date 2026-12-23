@@ -1,0 +1,22 @@
+{
+  "name": "bem-polgri",
+  "version": "1.0.0",
+  "description": "Website BEM & Himpunan Mahasiswa Politeknik PGRI Banten",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i assets/css/input.css -o assets/css/style.css --minify",
+    "watch": "tailwindcss -i assets/css/input.css -o assets/css/style.css --watch"
+  },
+  "keywords": [
+    "bem",
+    "polgri",
+    "mahasiswa",
+    "php"
+  ],
+  "author": "BEM Politeknik PGRI Banten",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

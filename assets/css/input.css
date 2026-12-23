@@ -1,0 +1,344 @@
+/* =============================================================
+   INPUT TAILWIND CSS
+   Jalankan:  npx tailwindcss -i assets/css/input.css -o assets/css/style.css --minify
+   ============================================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------
+   BASE
+   ------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans text-slate-700 bg-white antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-brand-600 text-white;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-slate-900 tracking-tight;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #254eeb, #1e2f8a);
+    border-radius: 99px;
+    border: 2px solid #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #1d3cd8; }
+}
+
+/* -------------------------------------------------------------
+   KOMPONEN
+   ------------------------------------------------------------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* --- Tombol --- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+           transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30
+           active:scale-[.97] disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn text-white bg-gradient-to-r from-brand-600 to-indigo-700 shadow-lg shadow-brand-600/25
+           hover:shadow-xl hover:shadow-brand-600/35 hover:-translate-y-0.5;
+  }
+  .btn-light {
+    @apply btn text-slate-800 bg-white border border-slate-200 hover:border-brand-300 hover:text-brand-700
+           hover:-translate-y-0.5 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn text-white/90 border border-white/25 bg-white/5 backdrop-blur hover:bg-white/15 hover:border-white/50;
+  }
+  .btn-gold {
+    @apply btn text-slate-950 bg-gradient-to-r from-gold-400 to-gold-500 shadow-lg shadow-gold-500/25
+           hover:shadow-xl hover:-translate-y-0.5;
+  }
+  .btn-sm { @apply px-4 py-2 text-[13px]; }
+  .btn-xs { @apply px-3 py-1.5 text-xs; }
+
+  /* --- Kartu --- */
+  .card {
+    @apply rounded-2xl bg-white border border-slate-100 shadow-soft transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:shadow-lift hover:border-brand-100;
+  }
+
+  /* --- Judul section --- */
+  .section-label {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5
+           text-[11px] font-bold uppercase tracking-[.18em] text-brand-700;
+  }
+  .section-title {
+    @apply text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.1] text-slate-900;
+  }
+  .section-lead {
+    @apply mt-4 text-base sm:text-lg text-slate-500 leading-relaxed max-w-2xl;
+  }
+
+  /* --- Badge --- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
+  }
+  .badge-brand  { @apply bg-brand-600 text-white; }
+  .badge-gold   { @apply bg-gold-400 text-slate-950; }
+  .badge-soft   { @apply bg-white/90 text-slate-700 backdrop-blur border border-slate-200; }
+  .badge-live   { @apply bg-rose-500 text-white; }
+
+  /* --- Navigasi --- */
+  .nav-link {
+    @apply relative px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-brand-700;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-brand-600 scale-x-0 transition-transform duration-300;
+  }
+  .nav-link:hover::after { @apply scale-x-100; }
+  .nav-link.is-active { @apply text-brand-700; }
+  .nav-link.is-active::after { @apply scale-x-100; }
+
+  /* --- Tab (BEM / Himpunan) --- */
+  .tab-btn {
+    @apply relative rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-extrabold
+           text-slate-600 transition duration-300 hover:border-brand-300 hover:text-brand-700;
+  }
+  .tab-btn.is-active {
+    @apply border-transparent bg-gradient-to-r from-brand-600 to-indigo-700 text-white
+           shadow-lg shadow-brand-600/30 hover:border-transparent hover:text-white;
+  }
+
+  /* --- Input --- */
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800
+           placeholder:text-slate-400 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10
+           focus:outline-none disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-bold text-slate-700;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs font-semibold text-rose-600;
+  }
+
+  /* --- Paginasi --- */
+  .page-btn {
+    @apply inline-flex h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200 bg-white
+           px-3 text-sm font-semibold text-slate-600 transition-all duration-200 hover:border-brand-300
+           hover:text-brand-700 hover:-translate-y-0.5;
+  }
+  .page-btn.is-active {
+    @apply border-transparent bg-gradient-to-r from-brand-600 to-indigo-700 text-white shadow-lg shadow-brand-600/25;
+  }
+  .page-btn.is-dots { @apply border-transparent bg-transparent shadow-none; }
+  .page-nav { @apply text-[13px]; }
+
+  /* --- Artikel (konten berita) --- */
+  .prose-content {
+    @apply text-[16.5px] leading-[1.85] text-slate-700;
+  }
+  .prose-content p { @apply mb-5; }
+  .prose-content h2 {
+    @apply mt-9 mb-4 text-2xl font-extrabold text-slate-900 border-l-4 border-brand-500 pl-4;
+  }
+  .prose-content h3 { @apply mt-7 mb-3 text-xl font-bold text-slate-900; }
+  .prose-content ul, .prose-content ol { @apply mb-5 pl-6 space-y-2; }
+  .prose-content ul { @apply list-disc; }
+  .prose-content ol { @apply list-decimal; }
+  .prose-content li { @apply pl-1 marker:text-brand-500; }
+  .prose-content a { @apply text-brand-600 font-semibold underline underline-offset-4 hover:text-brand-800; }
+  .prose-content strong { @apply text-slate-900 font-bold; }
+  .prose-content blockquote {
+    @apply my-7 rounded-r-2xl rounded-l-lg border-l-4 border-gold-400 bg-gold-50 px-6 py-4
+           text-slate-700 italic font-medium;
+  }
+  .prose-content img { @apply my-6 rounded-2xl; }
+  .prose-content hr { @apply my-8 border-slate-200; }
+  .prose-content table { @apply w-full my-6 text-sm border-collapse; }
+  .prose-content th { @apply bg-slate-100 text-left p-3 border border-slate-200 font-bold; }
+  .prose-content td { @apply p-3 border border-slate-200; }
+
+  /* --- Timeline agenda --- */
+  .timeline-item { @apply relative pl-10 pb-8; }
+  .timeline-item::before {
+    content: '';
+    @apply absolute left-[13px] top-8 bottom-0 w-px bg-gradient-to-b from-brand-300 to-transparent;
+  }
+  .timeline-item:last-child::before { @apply hidden; }
+  .timeline-dot {
+    @apply absolute left-0 top-1.5 h-7 w-7 rounded-full border-4 border-white bg-gradient-to-br
+           from-brand-500 to-indigo-700 shadow-lg shadow-brand-600/30;
+  }
+
+  /* --- Avatar inisial --- */
+  .avatar-tone-1 { background-image: linear-gradient(135deg, #3b6df6, #1e2f8a); }
+  .avatar-tone-2 { background-image: linear-gradient(135deg, #7c3aed, #1d3cd8); }
+  .avatar-tone-3 { background-image: linear-gradient(135deg, #0d9488, #1e3a8a); }
+  .avatar-tone-4 { background-image: linear-gradient(135deg, #ea580c, #9a3412); }
+  .avatar-tone-5 { background-image: linear-gradient(135deg, #db2777, #6d28d9); }
+  .avatar-tone-6 { background-image: linear-gradient(135deg, #0284c7, #1e40af); }
+
+  /* --- Header artikel detail --- */
+  .page-hero {
+    @apply relative overflow-hidden bg-night text-white;
+  }
+}
+
+/* -------------------------------------------------------------
+   UTILITIES KUSTOM
+   ------------------------------------------------------------- */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  /* --- Scroll reveal --- */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal='left']  { transform: translateX(-40px); }
+  [data-reveal='right'] { transform: translateX(40px); }
+  [data-reveal='zoom']  { transform: scale(.94); }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* --- Latar hero --- */
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: 58px 58px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 35%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 35%, #000 40%, transparent 100%);
+  }
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+
+  /* --- Garis pemisah dekoratif --- */
+  .divider-dot {
+    background-image: radial-gradient(circle, rgba(148,163,184,.55) 1.5px, transparent 1.6px);
+    background-size: 14px 14px;
+  }
+}
+
+/* -------------------------------------------------------------
+   MODAL & TOAST (alert)
+   ------------------------------------------------------------- */
+@layer components {
+  .modal {
+    @apply fixed inset-0 z-[100] hidden items-center justify-center p-4;
+  }
+  .modal.is-open { @apply flex; }
+  .modal-backdrop {
+    @apply fixed inset-0 bg-slate-950/65 backdrop-blur-sm opacity-0 transition-opacity duration-300;
+  }
+  .modal.is-open .modal-backdrop { @apply opacity-100; }
+  .modal-panel {
+    @apply relative w-full max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-lift
+           opacity-0 translate-y-5 scale-95 transition-all duration-300;
+  }
+  .modal.is-open .modal-panel {
+    @apply opacity-100 translate-y-0 scale-100;
+  }
+  .modal-close {
+    @apply flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow
+           transition hover:rotate-90 hover:bg-rose-50 hover:text-rose-600;
+  }
+
+  .toast {
+    @apply pointer-events-auto flex w-full max-w-sm items-start gap-3 overflow-hidden rounded-2xl
+           border border-slate-200 bg-white p-4 shadow-lift;
+    animation: toast-in .45s cubic-bezier(.22,1,.36,1) both;
+  }
+  .toast.is-leaving { animation: toast-out .35s ease-in both; }
+  .toast-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl; }
+  .toast-success { @apply border-emerald-200; }
+  .toast-success .toast-icon { @apply bg-emerald-100 text-emerald-600; }
+  .toast-error { @apply border-rose-200; }
+  .toast-error .toast-icon { @apply bg-rose-100 text-rose-600; }
+  .toast-warning { @apply border-amber-200; }
+  .toast-warning .toast-icon { @apply bg-amber-100 text-amber-600; }
+  .toast-info { @apply border-brand-200; }
+  .toast-info .toast-icon { @apply bg-brand-100 text-brand-700; }
+  .toast-bar { @apply absolute bottom-0 left-0 h-1 w-full origin-left bg-current opacity-30; animation: toast-bar 4.6s linear both; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(40px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(40px) scale(.96); }
+}
+@keyframes toast-bar {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* -------------------------------------------------------------
+   ANIMASI TAMBAHAN
+   ------------------------------------------------------------- */
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0deg); }
+  50%      { transform: translate3d(0,-22px,0) rotate(6deg); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(.85); opacity: .7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+.animate-ticker { animation: ticker 42s linear infinite; }
+.group:hover .animate-ticker { animation-play-state: paused; }
+
+/* Efek kilau pada kartu unggulan */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%);
+  transition: transform .9s ease;
+}
+.group:hover .shine::after,
+.shine:hover::after { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

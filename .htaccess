@@ -1,0 +1,52 @@
+# =============================================================
+#  WEBSITE BEM & HIMPUNAN MAHASISWA POLGRI - ROOT
+# =============================================================
+
+Options -Indexes
+
+# --- Larang akses langsung ke file sensitif ---
+<FilesMatch "\.(sql|log|ini|md|json|lock|yml|yaml|sh|bat|ps1)$">
+    Require all denied
+</FilesMatch>
+
+# --- Larang akses langsung ke folder internal ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Folder internal tidak boleh diakses langsung
+    RewriteRule ^(config|database|includes|node_modules|uploads/files)(/|$) - [F,L,NC]
+
+    # URL bersih: berita/judul-berita -> detail.php?slug=judul-berita
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^berita/([^/]+)/?$   detail.php?slug=$1   [L,QSA,NC]
+    RewriteRule ^artikel/([^/]+)/?$  detail.php?slug=$1   [L,QSA,NC]
+    RewriteRule ^album/([^/]+)/?$    album.php?slug=$1    [L,QSA,NC]
+</IfModule>
+
+# --- Header keamanan ---
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Kompresi ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Cache browser ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg        "access plus 1 month"
+    ExpiresByType image/png         "access plus 1 month"
+    ExpiresByType image/webp        "access plus 1 month"
+    ExpiresByType image/svg+xml     "access plus 1 month"
+    ExpiresByType text/css          "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/html         "access plus 0 seconds"
+</IfModule>
+
+ErrorDocument 404 /404.php
